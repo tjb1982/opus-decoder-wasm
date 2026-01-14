@@ -1,0 +1,17 @@
+{
+  "name": "opus-decoder-wasm",
+  "type": "module",
+  "description": "RFC 7845-compliant Ogg/Opus decoder for WebAssembly",
+  "version": "0.0.1",
+  "license": "MIT",
+  "files": [
+    "opus_decoder_wasm_bg.wasm",
+    "opus_decoder_wasm.js",
+    "opus_decoder_wasm.d.ts"
+  ],
+  "main": "opus_decoder_wasm.js",
+  "types": "opus_decoder_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

@@ -1,0 +1,14 @@
+# Source files (not needed in published package)
+src/
+ts/
+Cargo.toml
+Cargo.lock
+build.sh
+tsconfig.json
+target/
+
+# Development files
+*.rs
+.cargo/
+
+# Keep dist/ and pkg/ (they're in "files" array)

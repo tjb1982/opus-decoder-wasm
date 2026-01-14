@@ -1,0 +1,58 @@
+{
+    "name": "@pojagi/opus-decoder-wasm",
+    "version": "0.0.1",
+    "description": "RFC 7845-compliant Ogg/Opus decoder for WebAssembly with multichannel support",
+    "type": "module",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/tjb1982/opus-decoder-wasm"
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./wrapper": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./pkg": {
+            "types": "./pkg/opus_decoder_wasm.d.ts",
+            "import": "./pkg/opus_decoder_wasm.js"
+        }
+    },
+    "files": [
+        "dist",
+        "pkg"
+    ],
+    "scripts": {
+        "build:wasm": "./build.sh",
+        "build:ts": "tsc",
+        "build": "pnpm build:wasm && pnpm build:ts",
+        "clean": "rm -rf dist pkg target",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "sync:github": "git subtree push --prefix=packages/opus-decoder-wasm git@github.com:tjb1982/opus-decoder-wasm.git main"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "typescript": "^5.3.3",
+        "vitest": "^1.0.0"
+    },
+    "keywords": [
+        "opus",
+        "ogg",
+        "decoder",
+        "wasm",
+        "webassembly",
+        "audio",
+        "codec",
+        "rfc7845",
+        "multichannel"
+    ],
+    "author": "tjb1982",
+    "license": "MIT"
+}
